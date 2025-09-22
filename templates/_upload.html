@@ -1,0 +1,19 @@
+<div class="rounded-xl bg-white/60 dark:bg-black/20 p-4 shadow">
+  <h4 class="text-md font-semibold text-black dark:text-white mb-2">Upload Lecture</h4>
+
+  <form id="uploadFormFaculty" class="space-y-3" enctype="multipart/form-data">
+    <div>
+      <input type="file" name="file" accept="audio/*,video/*" required class="w-full" />
+    </div>
+    <div class="flex gap-2">
+      <input type="text" name="lectureId" placeholder="lecture id (optional)" class="flex-1 px-3 py-2 rounded border bg-white" />
+      <input type="text" name="title" placeholder="title (optional)" class="flex-1 px-3 py-2 rounded border bg-white" />
+    </div>
+    <div class="flex gap-2">
+      <input type="text" name="upload_token" placeholder="upload token" class="px-3 py-2 rounded border bg-white" />
+      <button type="submit" class="px-4 py-2 rounded bg-primary text-white">Upload & Chunk</button>
+    </div>
+
+    <div id="uploadStatusFaculty" class="text-sm text-black/60 dark:text-white/60"></div>
+  </form>
+</div>

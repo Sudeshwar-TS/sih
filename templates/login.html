@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login - Stitch Learning{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Login</h2>
+    <form method="post" class="form">
+      <label>
+        Username:
+        <input type="text" name="username" required placeholder="e.g. alice">
+      </label>
+
+      <div class="role">
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="faculty"> Faculty</label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Login</button>
+      </div>
+    </form>
+
+    <hr/>
+    <p>Demo users: <strong>alice</strong> (student), <strong>bob</strong> (faculty). Or enter any username and choose a role.</p>
+  </div>
+{% endblock %}

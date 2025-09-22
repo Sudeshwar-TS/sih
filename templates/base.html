@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Stitch Learning{% endblock %}</title>
+
+  <!-- site css -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="{{ url_for('dashboard') }}">Stitch</a></div>
+
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}">Home</a>
+      <a href="{{ url_for('faculty_page') }}">Faculty</a>
+      <a href="{{ url_for('webrtc_page') }}">Live Test</a>
+      <a href="{{ url_for('offline_content') }}">Offline</a>
+      <a href="{{ url_for('p2p_sharing') }}">Sharing</a>
+
+      <!-- role-aware links -->
+      <span class="spacer"></span>
+      {% if session.username %}
+        <span class="welcome">Welcome <strong>{{ session.username }}</strong> (<em>{{ session.role }}</em>)</span>
+        {% if session.role == 'student' %}
+          <a href="{{ url_for('student_courses') }}">My Courses</a>
+        {% endif %}
+        {% if session.role == 'faculty' %}
+          <a href="{{ url_for('faculty_manage') }}">Manage</a>
+        {% endif %}
+        <a href="{{ url_for('switch_role') }}?role={{ 'faculty' if session.role=='student' else 'student' }}">Switch role</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <!-- flash messages -->
+  <div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <small>© {{ current_year if current_year is defined else '' }} Stitch Learning</small>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

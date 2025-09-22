@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+  <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1193d4",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: { "display": ["Inter"] },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <title>Remote Classroom — Faculty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <style>body { min-height: max(884px, 100dvh); }</style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-auto min-h-screen w-full flex-col justify-between">
+  <div class="flex-grow">
+    <header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark border-b border-black/10 dark:border-white/10 sticky top-0 z-10">
+      <button class="text-black dark:text-white"><span class="material-symbols-outlined">menu</span></button>
+      <h1 class="text-lg font-bold text-black dark:text-white">Faculty Dashboard</h1>
+      <div class="w-8"></div>
+    </header>
+
+    <main class="p-4 space-y-6">
+      <!-- Courses -->
+      <section>
+        <h2 class="text-xl font-bold text-black dark:text-white mb-4">My Courses</h2>
+        <div class="flex gap-4 pb-4 overflow-x-auto">
+          <div class="flex-none w-40 space-y-2">
+            <a href="#" class="block">
+              <div class="w-full aspect-square rounded-lg bg-cover bg-center" style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuALt_PcL1UElaef_9_y4l7iRpW2RHVgi1WuXTbzNSGLhV0EErDQPtCxoZ6O9pK5AcJ46-RG7iv5CQJ7oEC1y6dcPk0lllma8wZkoeiJZ_qqeLZ1CI-594SCR9IFHSKFo5EGIMUHNzSTMwefHKMOFrAb-vu10cSZfpIhpjwHUH3nSX6Jbja8dCc4dViTrjzs_pWt2M37m1dFJdwm4-PShT9-BiodSJG4N28tY1BBu5IwQ5xg4cgVi50HZwmTb12uD5AsLZrHaqTy884");'></div>
+              <p class="text-base font-medium text-black dark:text-white">Mathematics 101</p>
+            </a>
+          </div>
+          <div class="flex-none w-40 space-y-2">
+            <a href="#" class="block">
+              <div class="w-full aspect-square rounded-lg bg-cover bg-center" style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuAmdLdv9Swi_kE2gvRBBMJGoht48mnV73s0VR4QDYGBhUqWLOyqqV80WDqQOaROu9gIRMHvY-olK5h51H8TtonMP3hwhTwzb2wpcJhueQlKKVjiI8u7UOme7jP5Lk7xE-ov4kJRZSdtxVKj_ERM5xel_9WrP76VLhBRqIiaEusYifo6OPegh8mr0xQ4VOISwLvQoNUG07Hivm2m9bS9fj1FuMofPLczWCGqfKgi5Un6rVlY2_IW9s9l32Jnjq6k0Q4XJJagfKO1VDM");'></div>
+              <p class="text-base font-medium text-black dark:text-white">Science Fundamentals</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live + Lessons + Upload -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="col-span-2 space-y-4">
+          <!-- Live panel -->
+          <div class="rounded-xl bg-white/60 dark:bg-black/20 p-4 shadow">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-semibold text-black dark:text-white">Live Class</h3>
+                <p class="text-sm text-black/60 dark:text-white/60">Start a live, low-bandwidth audio class (Opus).</p>
+              </div>
+              <div class="text-right">
+                <div class="text-sm text-black/60 dark:text-white/60">Status</div>
+                <div id="classStatus" class="text-base font-medium text-black dark:text-white">Not live</div>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3 items-center">
+              <input id="classId" class="px-3 py-2 rounded bg-white border" placeholder="class1" />
+              <button id="startClass" class="px-4 py-2 rounded bg-primary text-white">Start Class</button>
+              <button id="stopClass" class="px-4 py-2 rounded bg-white border" disabled>Stop Class</button>
+              <label class="ml-2 inline-flex items-center gap-2 text-sm text-black/70 dark:text-white/70">
+                <input id="micToggle" type="checkbox" checked class="w-4 h-4" /> Mic
+              </label>
+            </div>
+            <div class="mt-4 text-sm text-black/60 dark:text-white/60">
+              Share the Class ID with students. For real-world NATs add a TURN server.
+            </div>
+          </div>
+
+          <!-- Past lessons -->
+          <div class="rounded-xl bg-white/60 dark:bg-black/20 p-4 shadow">
+            <h4 class="text-md font-semibold text-black dark:text-white mb-2">Past Lessons</h4>
+            <ul id="lessonsListFaculty" class="space-y-2">
+              <li class="text-sm text-black/60 dark:text-white/60">Loading lessons...</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Upload -->
+        <aside>
+          <div class="rounded-xl bg-white/60 dark:bg-black/20 p-4 shadow">
+            <h4 class="text-md font-semibold text-black dark:text-white mb-2">Upload Lecture</h4>
+            <form id="uploadFormFaculty" class="space-y-3" enctype="multipart/form-data">
+              <div><input type="file" name="file" accept="audio/*,video/*" required class="w-full" /></div>
+              <div class="flex gap-2">
+                <input type="text" name="lectureId" placeholder="lecture id (optional)" class="flex-1 px-3 py-2 rounded border bg-white" />
+                <input type="text" name="title" placeholder="title (optional)" class="flex-1 px-3 py-2 rounded border bg-white" />
+              </div>
+              <div class="flex gap-2">
+                <input type="text" name="upload_token" placeholder="upload token" class="px-3 py-2 rounded border bg-white" />
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-white">Upload & Chunk</button>
+              </div>
+              <div id="uploadStatusFaculty" class="text-sm text-black/60 dark:text-white/60"></div>
+            </form>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-black/10 dark:border-white/10 py-2 px-4">
+    <nav class="flex justify-around">
+      <a class="flex flex-col items-center gap-1 text-primary" href="/">
+        <span class="material-symbols-outlined">home</span>
+        <span class="text-xs font-medium">Home</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-black/60 dark:text-white/60" href="#">
+        <span class="material-symbols-outlined">school</span>
+        <span class="text-xs font-medium">Courses</span>
+      </a>
+      <!-- Updated Profile link -->
+      <a class="flex flex-col items-center justify-center gap-1 text-primary w-1/4"
+         href="{{ url_for('faculty_profile') }}">
+        <div class="relative">
+          <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"></path>
+          </svg>
+          <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-primary"></span>
+        </div>
+        <span class="text-xs font-bold">Profile</span>
+      </a>
+    </nav>
+  </footer>
+</div>
+
+<script src="https://cdn.socket.io/4.8.0/socket.io.min.js"></script>
+<script>
+(() => {
+  const socket = window.io ? io('http://localhost:3001') : { emit:()=>{}, on:()=>{} };
+  let pc = null, localStream=null;
+  const startBtn = document.getElementById('startClass');
+  const stopBtn = document.getElementById('stopClass');
+  const classStatus = document.getElementById('classStatus');
+  const classIdInput = document.getElementById('classId');
+  const uploadForm = document.getElementById('uploadFormFaculty');
+  const uploadStatus = document.getElementById('uploadStatusFaculty');
+  const lessonsList = document.getElementById('lessonsListFaculty');
+
+  function setLive(on){ startBtn.disabled = on; stopBtn.disabled = !on; classStatus.innerText = on ? 'Live' : 'Not live'; }
+
+  async function createPC(roomId){
+    pc = new RTCPeerConnection({ iceServers:[{urls:'stun:stun.l.google.com:19302'}] });
+    try{ localStream = await navigator.mediaDevices.getUserMedia({ audio:true }); } catch(e){ localStream=null; }
+    if(localStream) localStream.getTracks().forEach(t=>pc.addTrack(t, localStream));
+    pc.onicecandidate = e => { if(e.candidate) socket.emit('signal',{roomId,data:{type:'ice',candidate:e.candidate}}) };
+    socket.on('signal', async ({data}) => {
+      if(!pc) return;
+      if(data.type === 'answer') await pc.setRemoteDescription(new RTCSessionDescription(data));
+      else if(data.type === 'ice') try{ await pc.addIceCandidate(new RTCIceCandidate(data.candidate)) }catch(e){console.warn(e)}
+    });
+    return pc;
+  }
+
+  startBtn && startBtn.addEventListener('click', async ()=> {
+    const roomId = classIdInput.value || 'class1';
+    socket.emit('join-room',{roomId,userType:'faculty',userId:'faculty-'+Date.now()});
+    await createPC(roomId);
+    const offer = await pc.createOffer(); await pc.setLocalDescription(offer); socket.emit('signal',{roomId, data:offer});
+    setLive(true);
+  });
+
+  stopBtn && stopBtn.addEventListener('click', ()=> {
+    const roomId = classIdInput.value || 'class1';
+    if(localStream) localStream.getTracks().forEach(t=>t.stop());
+    if(pc){pc.close();pc=null}
+    socket.emit('leave-room',{roomId}); setLive(false);
+  });
+
+  if(uploadForm){
+    uploadForm.addEventListener('submit', async e=>{
+      e.preventDefault();
+      uploadStatus.innerText = 'Uploading...';
+      const fd = new FormData(uploadForm);
+      try{
+        const res = await fetch('/upload', { method:'POST', body: fd });
+        const j = await res.json();
+        if(j.ok) uploadStatus.innerText = 'Uploaded OK — '+j.lectureId; else uploadStatus.innerText = 'Upload failed: '+(j.error||'');
+        loadLessons();
+      }catch(err){ uploadStatus.innerText = 'Upload error: '+err.message }
+    });
+  }
+
+  async function loadLessons(){
+    if(!lessonsList) return;
+    lessonsList.innerHTML = '<li class="text-sm text-black/60 dark:text-white/60">Loading lessons...</li>';
+    try{
+      const r = await fetch('/api/lectures'); const arr = await r.json();
+      lessonsList.innerHTML = ''; if(!arr.length) lessonsList.innerHTML = '<li class="text-sm text-black/60 dark:text-white/60">No lessons yet</li>';
+      for(const lec of arr){
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between';
+        li.innerHTML = `<div><div class="font-medium text-black dark:text-white">${lec.title}</div><div class="text-sm text-black/60 dark:text-white/60">${lec.id}</div></div><div class="flex gap-2"><a class="text-sm text-primary" href="${lec.metadataUrl}" target="_blank">metadata</a><a class="text-sm text-primary" href="${lec.downloadUrl}">download</a></div>`;
+        lessonsList.appendChild(li);
+      }
+    }catch(e){ lessonsList.innerHTML = '<li class="text-sm text-black/60 dark:text-white/60">Error loading lessons</li>' }
+  }
+
+  loadLessons();
+  setLive(false);
+})();
+</script>
+</body>
+</html>

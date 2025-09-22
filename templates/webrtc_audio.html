@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student — Join Class</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{ font-family: Inter, Arial, sans-serif; background:#f6f8fb; margin:0; padding:24px; color:#0f172a }
+    .card{ background:#fff; padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(8,20,38,0.06); max-width:720px; margin:24px auto }
+    .controls{ display:flex; gap:8px; align-items:center; margin-bottom:12px }
+    input, button{ padding:8px 10px; border-radius:6px; border:1px solid #dbe6f0 }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Student — Join Class</h2>
+    <p id="status">Not connected</p>
+
+    <div class="controls">
+      <input id="classId" placeholder="Enter Class ID (e.g. class1)" />
+      <button id="joinClass">Join Class</button>
+    </div>
+
+    <audio id="remoteAudio" controls autoplay style="width:100%;"></audio>
+    <p style="font-size:0.9rem;color:#475569;margin-top:12px">Open this page on a different device/tab, join same Class ID to receive audio from faculty.</p>
+  </div>
+
+  <script src="https://cdn.socket.io/4.8.0/socket.io.min.js"></script>
+  <script>
+  const socket = io('http://localhost:3001'); // change if your signaling server is elsewhere
+  let pc;
+  const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+  async function join(roomId){
+    pc = new RTCPeerConnection(config);
+    pc.ontrack = (evt) => { document.getElementById('remoteAudio').srcObject = evt.streams[0]; };
+    pc.onicecandidate = (event) => {
+      if(event.candidate){
+        socket.emit('signal', { roomId, data: { type:'ice', candidate:event.candidate }});
+      }
+    };
+
+    socket.on('signal', async ({data})=>{
+      if(!pc) return;
+      if(data.type === 'offer'){
+        await pc.setRemoteDescription(new RTCSessionDescription(data));
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        socket.emit('signal',{ roomId, data: pc.localDescription });
+      } else if(data.type === 'ice'){
+        try{ await pc.addIceCandidate(new RTCIceCandidate(data.candidate)); }catch(e){ console.warn(e); }
+      }
+    });
+  }
+
+  document.getElementById('joinClass').onclick = () => {
+    const roomId = document.getElementById('classId').value || 'class1';
+    socket.emit('join-room', { roomId, userType:'student', userId:'student-'+Date.now() });
+    join(roomId);
+    document.getElementById('status').innerText = 'Connected to '+roomId;
+  };
+  </script>
+</body>
+</html>

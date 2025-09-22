@@ -1,105 +1,234 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Stitch Design</title>
-<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
-<script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#1193d4",
-                        "background-light": "#f6f7f8",
-                        "background-dark": "#101c22",
-                    },
-                    fontFamily: {
-                        "display": ["Inter"]
-                    },
-                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-                },
-            },
-        }
-    </script>
-<style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
-<body class="bg-background-light dark:bg-background-dark font-display">
-<div class="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden">
-<div class="flex-grow">
-<header class="flex items-center justify-between p-4 pb-2">
-<button class="text-gray-800 dark:text-white">
-<a href="{{ url_for('course_details', course_name='physics') }}" class="text-primary"><span class="material-symbols-outlined text-3xl">arrow_back</span></a>
-</button>
-<h1 class="flex-1 text-center text-lg font-bold text-gray-900 dark:text-white tracking-tight pr-8">Lesson 1: Intro to Biology</h1>
-</header>
-<main class="px-4 py-3 space-y-6">
-<section class="bg-white dark:bg-background-dark rounded-xl shadow-sm p-4">
-<div class="flex items-center gap-4">
-<div class="flex-shrink-0">
-<img alt="Dr. Anya Sharma" class="size-14 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW1I-DPWY9DsZPZ5pzmmmeH0CN9RbkIO93wrBvHDlkeTrmibSbjX-ToB9UCsBmjMpQAbrzxRhvLoJN13p9cgrXNWOoN-uhs7cTC49jyhjBgGfkxDB-vWS2ii69m9KPvvlbqfatCwYRjzSwiHVXbYMq2VC0MwoTWtjAAZrJ-x8BsQRd6jNno3IDc81a8snRNQHJO5e4f7ggaBfJ1gVaG3Kvm6ITsqHWLRzzBN8Q0_H1qdu3vUHuAqLg8bMjkeA5r7YzdpXEzoCsHw8"/>
-</div>
-<div class="flex-1 min-w-0">
-<p class="text-base font-bold text-gray-900 dark:text-white truncate">Cell Structure and Function</p>
-<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Dr. Anya Sharma</p>
-</div>
-<button class="flex-shrink-0 size-12 flex items-center justify-center rounded-full bg-primary text-white">
-<span class="material-symbols-outlined text-3xl">play_arrow</span>
-</button>
-</div>
-</section>
-<div>
-<h2 class="text-xl font-bold text-gray-900 dark:text-white px-4 pb-2">Transcript</h2>
-<p class="text-gray-700 dark:text-gray-300 text-base leading-relaxed px-4">
-                        Welcome to the fascinating world of biology! In this introductory lesson, we'll explore the fundamental building blocks of life: cells. We'll delve into their intricate structures, including the nucleus, cytoplasm, and cell membrane, and discuss how these components work together to carry out essential life processes. We'll also touch upon the different types of cells and their specialized functions within organisms.
-                    </p>
-</div>
-<div>
-<h2 class="text-xl font-bold text-gray-900 dark:text-white px-4 pb-2">AI Assistant</h2>
-<div class="px-4">
-<div class="relative">
-<input class="form-input w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-primary focus:border-primary h-14 pl-4 pr-12" placeholder="Ask a question about the lesson" type="text"/>
-<button class="absolute inset-y-0 right-0 flex items-center justify-center px-4 text-primary">
-<span class="material-symbols-outlined">send</span>
-</button>
-</div>
-</div>
-</div>
-</main>
-</div>
-<footer class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 pb-safe-area-inset-bottom">
-<div class="px-4 pb-3 pt-2">
-<div class="flex justify-around items-center">
-<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" {{ url_for("dashboard") }}>
-<span class="material-symbols-outlined">home</span>
-<span class="text-xs font-medium">Home</span>
-</a>
-<a class="flex flex-col items-center gap-1 text-primary" {{ url_for("dashboard") }}>
-<span class="material-symbols-outlined">play_circle</span>
-<span class="text-xs font-medium">Lessons</span>
-</a>
-<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" {{ url_for("dashboard") }}>
-<span class="material-symbols-outlined">chat_bubble</span>
-<span class="text-xs font-medium">Chat</span>
-</a>
-<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" {{ url_for("dashboard") }}>
-<span class="material-symbols-outlined">person</span>
-<span class="text-xs font-medium">Profile</span>
-</a>
-</div>
-</div>
-</footer>
-</div>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Lesson Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style> body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; } </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-3xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold">Lesson Player</h1>
+      <p class="text-sm text-gray-600">Plays and caches lecture chunks for offline use.</p>
+    </header>
 
-</body></html>
+    <section class="bg-white p-4 rounded-lg shadow mb-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 id="title" class="text-lg font-semibold">Loading…</h2>
+          <div id="meta" class="text-sm text-gray-500 mt-1"></div>
+        </div>
+        <div class="text-right">
+          <div id="status" class="text-sm text-gray-600">Status: idle</div>
+        </div>
+      </div>
+
+      <div class="mt-4 space-x-2">
+        <button id="streamBtn" class="px-3 py-2 bg-blue-600 text-white rounded">Stream (network)</button>
+        <button id="downloadBtn" class="px-3 py-2 bg-green-600 text-white rounded">Download & Cache</button>
+        <button id="playOfflineBtn" class="px-3 py-2 bg-indigo-600 text-white rounded">Play Offline</button>
+        <button id="stopBtn" class="px-3 py-2 bg-red-600 text-white rounded">Stop</button>
+        <button id="deleteCacheBtn" class="px-3 py-2 bg-gray-200 text-gray-800 rounded">Delete Cache</button>
+        <a id="zipLink" class="inline-block px-3 py-2 bg-gray-800 text-white rounded" href="#" download>Download ZIP</a>
+      </div>
+    </section>
+
+    <section class="bg-white p-4 rounded-lg shadow">
+      <h3 class="font-semibold mb-2">Progress</h3>
+      <div id="progress" class="text-sm text-gray-700">—</div>
+      <div class="mt-4">
+        <audio id="audio" controls style="width:100%"></audio>
+      </div>
+    </section>
+
+    <footer class="mt-6 text-sm text-gray-500">
+      Tip: open the page on your phone and click **Download & Cache** to save for offline playback.
+    </footer>
+  </div>
+
+<script>
+/* Lesson player: autodetect lecture id from path or query */
+function getLectureId() {
+  // Attempt 1: path like /lesson/lec-math1
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  if (segments.length >= 2 && segments[0] === 'lesson') return segments.slice(1).join('/'); // supports /lesson/lec-math1
+  // Attempt 2: ?lecture=lec-math1
+  const qp = new URLSearchParams(window.location.search);
+  if (qp.get('lecture')) return qp.get('lecture');
+  // fallback default
+  return 'lec-math1';
+}
+
+const lectureId = getLectureId();
+const titleEl = document.getElementById('title');
+const metaEl = document.getElementById('meta');
+const statusEl = document.getElementById('status');
+const progressEl = document.getElementById('progress');
+const audioEl = document.getElementById('audio');
+const downloadBtn = document.getElementById('downloadBtn');
+const playOfflineBtn = document.getElementById('playOfflineBtn');
+const streamBtn = document.getElementById('streamBtn');
+const stopBtn = document.getElementById('stopBtn');
+const deleteCacheBtn = document.getElementById('deleteCacheBtn');
+const zipLink = document.getElementById('zipLink');
+
+zipLink.href = `/download/${lectureId}.zip`;
+zipLink.innerText = 'Download ZIP';
+
+/* Fetch metadata from server */
+async function loadMetadata() {
+  statusEl.innerText = 'Status: loading metadata';
+  try {
+    const r = await fetch(`/api/lecture/${lectureId}/chunks`);
+    if (!r.ok) throw new Error('metadata fetch failed');
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'no metadata');
+    // expected: {ok:true, lecture:..., title:..., chunks: [...]}
+    titleEl.innerText = j.title || lectureId;
+    const chunks = j.chunks || [];
+    const totalSize = chunks.reduce((s,c)=>s+(c.size||0),0);
+    metaEl.innerText = `${chunks.length} chunk(s) • ${Math.round(totalSize/1024)} KB total`;
+    progressEl.innerText = 'Metadata loaded.';
+    statusEl.innerText = 'Status: idle';
+    return j;
+  } catch (e) {
+    titleEl.innerText = lectureId;
+    metaEl.innerText = 'Failed to load metadata: ' + e.message;
+    statusEl.innerText = 'Status: error';
+    throw e;
+  }
+}
+
+/* Cache helpers */
+async function downloadLectureToCache(lectureMeta, onProgress) {
+  const chunks = lectureMeta.chunks || [];
+  const cacheName = `lecture-${lectureId}`;
+  const cache = await caches.open(cacheName);
+  let done = 0;
+  for (const c of chunks) {
+    const url = c.filename; // server returns '/static/recordings/...'
+    // skip if cached
+    const has = await cache.match(url);
+    if (!has) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('failed to fetch chunk ' + url);
+      await cache.put(url, r.clone());
+    }
+    done++;
+    if (onProgress) onProgress(done, chunks.length, url);
+  }
+  // save metadata locally for offline player
+  localStorage.setItem(`lecture-${lectureId}-meta`, JSON.stringify(lectureMeta));
+  return true;
+}
+
+function createOfflinePlayer(lectureMeta, audioEl) {
+  let stopRequested = false;
+  const chunks = lectureMeta.chunks || [];
+  async function playAll() {
+    stopRequested = false;
+    const cache = await caches.open(`lecture-${lectureId}`);
+    for (const c of chunks) {
+      if (stopRequested) break;
+      const url = c.filename;
+      let resp = await cache.match(url);
+      if (!resp) {
+        // fallback to network
+        resp = await fetch(url);
+        if (!resp.ok) throw new Error('cannot fetch chunk ' + url);
+      }
+      const blob = await resp.blob();
+      const objUrl = URL.createObjectURL(blob);
+      audioEl.src = objUrl;
+      try { await audioEl.play(); } catch(e) { console.warn('play failed', e); }
+      // wait until ended or stop requested
+      await new Promise(resolve => {
+        audioEl.onended = () => { URL.revokeObjectURL(objUrl); resolve(); };
+        // if stopped externally
+        const checkStop = () => { if (stopRequested) { audioEl.pause(); URL.revokeObjectURL(objUrl); resolve(); } };
+        const iv = setInterval(checkStop, 300);
+        // clean up in resolve
+        const cleanup = () => clearInterval(iv);
+        // attach cleanup to resolve via overriding resolve definition:
+        const oldResolve = resolve;
+      });
+    }
+  }
+  return {
+    playAll: () => playAll(),
+    stop: () => { stopRequested = true; try { audioEl.pause(); } catch(_){} }
+  };
+}
+
+/* UI wiring */
+let currentMeta = null;
+let offlinePlayer = null;
+
+loadMetadata().then(j => { currentMeta = j; })
+.catch(e => console.error(e));
+
+downloadBtn.addEventListener('click', async () => {
+  if (!currentMeta) { progressEl.innerText = 'Load metadata first'; return; }
+  downloadBtn.disabled = true;
+  statusEl.innerText = 'Status: downloading chunks to cache...';
+  try {
+    await downloadLectureToCache(currentMeta, (done, total, url) => {
+      progressEl.innerText = `Cached ${done}/${total}: ${url}`;
+    });
+    progressEl.innerText = 'All chunks cached for offline use.';
+    statusEl.innerText = 'Status: cached';
+  } catch (e) {
+    progressEl.innerText = 'Download error: ' + e.message;
+    statusEl.innerText = 'Status: error';
+  } finally {
+    downloadBtn.disabled = false;
+  }
+});
+
+playOfflineBtn.addEventListener('click', async () => {
+  const stored = localStorage.getItem(`lecture-${lectureId}-meta`);
+  if (!stored) { progressEl.innerText = 'No cached metadata. Click Download & Cache first.'; return; }
+  const meta = JSON.parse(stored);
+  offlinePlayer = createOfflinePlayer(meta, audioEl);
+  try {
+    statusEl.innerText = 'Status: playing offline';
+    offlinePlayer.playAll();
+  } catch (e) {
+    progressEl.innerText = 'Play error: ' + e.message;
+    statusEl.innerText = 'Status: error';
+  }
+});
+
+stopBtn.addEventListener('click', () => {
+  if (offlinePlayer) offlinePlayer.stop();
+  try { audioEl.pause(); } catch(_) {}
+  statusEl.innerText = 'Status: stopped';
+});
+
+streamBtn.addEventListener('click', async () => {
+  if (!currentMeta) { progressEl.innerText = 'Load metadata first'; return; }
+  // stream the first chunk (for demo). To stream all, you'd need to sequence similarly.
+  const first = currentMeta.chunks && currentMeta.chunks[0];
+  if (!first) { progressEl.innerText = 'No chunks available'; return; }
+  audioEl.src = first.filename; // server static URL -> plays from network
+  try {
+    await audioEl.play();
+    statusEl.innerText = 'Status: streaming (network)';
+  } catch (e) {
+    progressEl.innerText = 'Stream/play failed: ' + e.message;
+    statusEl.innerText = 'Status: error';
+  }
+});
+
+deleteCacheBtn.addEventListener('click', async () => {
+  const cacheName = `lecture-${lectureId}`;
+  const success = await caches.delete(cacheName);
+  localStorage.removeItem(`lecture-${lectureId}-meta`);
+  progressEl.innerText = success ? 'Cache cleared.' : 'No cache existed.';
+  statusEl.innerText = 'Status: idle';
+});
+</script>
+</body>
+</html>

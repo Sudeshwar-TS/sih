@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faculty Profile</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1193d4",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: { "display": ["Inter"] },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined{ font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 }
+    body { min-height: max(884px, 100dvh); }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col justify-between overflow-x-hidden">
+  <div>
+    <header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-primary/20 dark:border-primary/30">
+      <a href="{{ url_for('faculty_page') }}" class="flex items-center text-primary">
+        <!-- back icon -->
+        <svg fill="currentColor" height="20" viewBox="0 0 256 256" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>
+      </a>
+
+      <h1 class="text-xl font-bold text-gray-900 dark:text-white flex-1 text-center">Profile</h1>
+
+      <div class="w-6"></div>
+    </header>
+
+    <main class="px-4 py-6">
+      <section class="mb-6">
+        <div class="bg-white rounded-xl p-4 shadow">
+          <div class="flex items-center gap-4">
+            <img alt="Profile picture" class="h-20 w-20 rounded-full object-cover" src="{{ profile.avatar_url or 'https://via.placeholder.com/160' }}" />
+            <div class="flex-1">
+              <p class="text-lg font-semibold text-gray-900 dark:text-white">{{ profile.name or 'Faculty Name' }}</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">{{ profile.email or 'faculty@example.com' }}</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ profile.role or 'Instructor' }}</p>
+            </div>
+            <a href="{{ url_for('settings') }}" class="px-3 py-2 rounded bg-primary text-white text-sm">Edit</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Account</h2>
+        <div class="space-y-2">
+          <a class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="{{ url_for('settings') }}">
+            <div class="flex items-center justify-center rounded-full bg-primary/20 text-primary shrink-0 size-12 p-2">
+              <!-- icon -->
+              <svg fill="currentColor" height="20" viewBox="0 0 256 256" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg>
+            </div>
+            <div class="flex-1">
+              <p class="font-medium text-gray-900 dark:text-white">Change Password</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Update your login password</p>
+            </div>
+            <svg class="text-gray-400 dark:text-gray-500" fill="currentColor" height="20" viewBox="0 0 256 256" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Preferences</h2>
+        <div class="space-y-2">
+          <div class="flex items-center gap-4 p-3 rounded-lg bg-white/50 dark:bg-black/20">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900 dark:text-white">Language</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">English</p>
+            </div>
+            <select class="px-3 py-2 rounded border bg-white" onchange="alert('Language switch placeholder')">
+              <option>English</option>
+              <option>Hindi</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-4 p-3 rounded-lg bg-white/50 dark:bg-black/20">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900 dark:text-white">Data Usage</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Manage data & offline modules</p>
+            </div>
+            <a href="{{ url_for('offline_content') }}" class="text-sm text-primary">Manage</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Support</h2>
+        <div class="space-y-2">
+          <a class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="{{ url_for('ai_chat') }}">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900 dark:text-white">Help & AI Assistant</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Get help with the app</p>
+            </div>
+            <svg class="text-gray-400 dark:text-gray-500" fill="currentColor" height="20" viewBox="0 0 256 256" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+          </a>
+          <a class="flex items-center gap-4 p-3 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="mailto:support@example.com">
+            <div class="flex-1">
+              <p class="font-medium text-gray-900 dark:text-white">Contact Us</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Reach out for support</p>
+            </div>
+            <svg class="text-gray-400 dark:text-gray-500" fill="currentColor" height="20" viewBox="0 0 256 256" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-t border-primary/20 dark:border-primary/30">
+    <nav class="flex justify-around p-2">
+      <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 w-1/4" href="{{ url_for('dashboard') }}">
+        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M141.66,221.66l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L78.63,128l74.35,74.34a8,8,0,0,1-11.32,11.32Z" opacity="0.2"></path><path d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z"></path></svg>
+        <span class="text-xs font-medium">Home</span>
+      </a>
+
+      <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 w-1/4" href="{{ url_for('course_details', course_name='mathematics-101') }}">
+        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M164.44,105.34l-48-32A8,8,0,0,0,104,80v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,129.05V95l25.58,17ZM216,40H40A16,16,0,0,0,24,56V168a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,128H40V56H216V168Z"></path></svg>
+        <span class="text-xs font-medium">Courses</span>
+      </a>
+
+      <a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400 w-1/4" href="{{ url_for('p2p_sharing') }}">
+        <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path></svg>
+        <span class="text-xs font-medium">Community</span>
+      </a>
+
+      <a class="flex flex-col items-center justify-center gap-1 text-primary w-1/4" href="{{ url_for('profile') }}">
+        <div class="relative">
+          <svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"></path></svg>
+          <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-primary"></span>
+        </div>
+        <span class="text-xs font-bold">Profile</span>
+      </a>
+
+    </nav>
+
+    <div class="h-safe-area-bottom bg-background-light dark:bg-background-dark"></div>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "lectureId": "lec-math2",
+  "title": "intro",
+  "chunks": [
+    {
+      "index": 0,
+      "filename": "/static/recordings/lec-math2/chunk_000.opus",
+      "remote_path": "lec-math2/chunk_000.opus",
+      "size": 912131
+    }
+  ]
+}

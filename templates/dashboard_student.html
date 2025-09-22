@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard - Stitch{% endblock %}
+{% block content %}
+  <h1>Student Dashboard</h1>
+  <p>Hello, {{ username }}! You're signed in as <strong>student</strong>.</p>
+
+  {% if courses %}
+    <h3>Your courses</h3>
+    <ul>
+      {% for c in courses %}
+        <li>{{ c }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No courses yet. Visit <a href="{{ url_for('student_courses') }}">My Courses</a>.</p>
+  {% endif %}
+{% endblock %}

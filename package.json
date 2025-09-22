@@ -1,0 +1,25 @@
+{
+  "name": "team_999-_sih2k25",
+  "version": "1.0.0",
+  "description": "🔥 **Team 999+ Learning Dashboard with Flask Backend** 🔥",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/projects-the-ai-developer/team_999-_SIH2k25.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/projects-the-ai-developer/team_999-_SIH2k25/issues"
+  },
+  "homepage": "https://github.com/projects-the-ai-developer/team_999-_SIH2k25#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}
